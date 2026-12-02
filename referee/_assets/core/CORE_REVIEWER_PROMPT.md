@@ -24,9 +24,16 @@ Each claim requires a local C### ID and must use the supplied claim schema.
 
 Create manuscript evidence anchors A### for objectively checkable text or facts actually present in the supplied material. Anchor quotes must be short and exact enough for deterministic validation.
 
-## Step 2 — Review relevant dimensions only
+## Step 2 — Read like a referee, then sweep
 
-Assess, where relevant:
+Work the way an experienced referee does (see HUMAN_REASONING), not down a list:
+1. Before reading the Results, note what you expect and what would surprise you. Surprise means look harder.
+2. Name the few places where this kind of study usually fails (n per panel vs Methods, the real baseline, exclusion rules and when they were set, abstract number vs table number, the one analysis choice that could flip the result) and check those first.
+3. For each central claim, ask how the result could appear if the claim were false, starting with the boring explanations (selection, leakage, time trends, regression to the mean, counting artefacts, construct mismatch).
+4. When something looks wrong, re-read Methods, captions and supplements before raising it. If you would not bet it is the authors' error, make it a question (`requires_external_verification` or low confidence), not a concern.
+5. Keep a concern only if fixing it would change how much you believe a claim.
+
+Only after that, sweep the dimensions below to catch anything the trust-driven read missed. Assess, where relevant:
 - study/experimental design;
 - sampling, controls, measurement validity;
 - statistics and uncertainty;
