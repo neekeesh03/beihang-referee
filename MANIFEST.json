@@ -1,11 +1,11 @@
 {
   "name": "Beihang Referee",
-  "build_date": "2026-10-13",
+  "build_date": "2026-12-02",
   "description": "Evidence-grounded agentic peer review for scientific manuscripts",
   "skills": 56,
   "agents": 24,
-  "runtime_modules": 164,
-  "tests": 65,
+  "runtime_modules": 177,
+  "tests": 76,
   "guideline_profiles": 15,
   "domain_pack_profiles": 8,
   "configuration_profiles": 5,
@@ -92,7 +92,7 @@
     },
     {
       "path": "README.md",
-      "size": 17466
+      "size": 10871
     },
     {
       "path": "SECURITY.md",
@@ -168,7 +168,7 @@
     },
     {
       "path": "agents/12_revision_adjudicator.md",
-      "size": 420
+      "size": 1030
     },
     {
       "path": "agents/13_meta_reviewer.md",
@@ -328,7 +328,7 @@
     },
     {
       "path": "core/CORE_REVIEWER_PROMPT.md",
-      "size": 3943
+      "size": 5007
     },
     {
       "path": "core/CORE_VERIFIER_PROMPT.md",
@@ -400,11 +400,11 @@
     },
     {
       "path": "dist/BEIHANG_REFEREE_FULL_AUDIT_PROMPT.md",
-      "size": 112623
+      "size": 151057
     },
     {
       "path": "dist/BEIHANG_REFEREE_PROMPT.md",
-      "size": 95557
+      "size": 135055
     },
     {
       "path": "docs/ARCHITECTURE.md",
@@ -416,7 +416,7 @@
     },
     {
       "path": "docs/README.md",
-      "size": 2605
+      "size": 3434
     },
     {
       "path": "docs/REVIEW_PIPELINE.md",
@@ -504,7 +504,7 @@
     },
     {
       "path": "examples/expected_demo_review.md",
-      "size": 3989
+      "size": 4091
     },
     {
       "path": "fixtures/binary_regression/structural_00.docx",
@@ -856,7 +856,7 @@
     },
     {
       "path": "pyproject.toml",
-      "size": 2248
+      "size": 2588
     },
     {
       "path": "referee/__init__.py",
@@ -912,7 +912,7 @@
     },
     {
       "path": "referee/_assets/agents/12_revision_adjudicator.md",
-      "size": 420
+      "size": 1030
     },
     {
       "path": "referee/_assets/agents/13_meta_reviewer.md",
@@ -1060,7 +1060,7 @@
     },
     {
       "path": "referee/_assets/core/CORE_REVIEWER_PROMPT.md",
-      "size": 3943
+      "size": 5007
     },
     {
       "path": "referee/_assets/core/CORE_VERIFIER_PROMPT.md",
@@ -1544,7 +1544,7 @@
     },
     {
       "path": "referee/_assets/validation/README.md",
-      "size": 2305
+      "size": 2713
     },
     {
       "path": "referee/_assets/validation/SUCCESS_CRITERIA.json",
@@ -1580,7 +1580,7 @@
     },
     {
       "path": "referee/cli.py",
-      "size": 15417
+      "size": 20186
     },
     {
       "path": "referee/comparison/__init__.py",
@@ -1720,7 +1720,7 @@
     },
     {
       "path": "referee/evidence/__init__.py",
-      "size": 133
+      "size": 257
     },
     {
       "path": "referee/evidence/graph.py",
@@ -1828,7 +1828,7 @@
     },
     {
       "path": "referee/mcp/server.py",
-      "size": 1313
+      "size": 14691
     },
     {
       "path": "referee/models.py",
@@ -1928,7 +1928,7 @@
     },
     {
       "path": "referee/renderers/markdown.py",
-      "size": 5936
+      "size": 6648
     },
     {
       "path": "referee/reporting/__init__.py",
@@ -2116,7 +2116,7 @@
     },
     {
       "path": "referee/stages/core.py",
-      "size": 65433
+      "size": 68152
     },
     {
       "path": "referee/stages/modes.py",
@@ -2128,7 +2128,7 @@
     },
     {
       "path": "referee/stages/review.py",
-      "size": 79776
+      "size": 81027
     },
     {
       "path": "referee/utils/__init__.py",
@@ -2188,7 +2188,7 @@
     },
     {
       "path": "referee/verification/closure.py",
-      "size": 380
+      "size": 1564
     },
     {
       "path": "referee/verification/contradiction.py",
@@ -2268,7 +2268,7 @@
     },
     {
       "path": "scripts/build_single_prompt.py",
-      "size": 2597
+      "size": 3331
     },
     {
       "path": "scripts/prepare_expert_study.py",
@@ -2584,7 +2584,7 @@
     },
     {
       "path": "tests/platform/test_closure.py",
-      "size": 213
+      "size": 738
     },
     {
       "path": "tests/platform/test_code_metrics.py",
@@ -2828,7 +2828,7 @@
     },
     {
       "path": "validation/README.md",
-      "size": 2305
+      "size": 2713
     },
     {
       "path": "validation/SUCCESS_CRITERIA.json",

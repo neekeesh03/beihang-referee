@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use Beihang Referee, please cite it as below."
+title: "Beihang Referee: evidence-checked peer review for any AI"
+type: software
+authors:
+  - family-names: Lagun
+    given-names: Nikesh
+repository-code: "https://github.com/neekeesh03/beihang-referee"
+license: MIT
+date-released: "2026-12-02"
+keywords:
+  - peer review
+  - research software
+  - model context protocol
+  - reproducibility
