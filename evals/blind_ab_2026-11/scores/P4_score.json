@@ -1,0 +1,71 @@
+{"paper": "P4",
+ "truth": [
+  {"id": 1, "concern": "Catch-up saccades interpolated out and never analysed; report frequency/direction, whether they drive correction, and training effects", "weight": "major", "X": "no", "X_evidence": "", "Y": "partial", "Y_evidence": "Questions only: 'Does the frequency or timing of catch-up saccades change across sessions, and does linear interpolation over saccades affect τ?'"},
+  {"id": 2, "concern": "Cannot exclude that early correction is driven by a dynamic change in the sensory motion signal rather than a motor signal", "weight": "major", "X": "partial", "X_evidence": "'in that condition the response must be triggered by the stimulus, not by a biased command' (argues stimulus-triggered predictive command, not a changing sensory signal)", "Y": "partial", "Y_evidence": "'The response must be driven by the stimulus ... through a slower learned pathway' (stimulus-triggered alternative, not dynamic sensory-signal account)"},
+  {"id": 3, "concern": "Sensory adaptation to repeated exposure to one grating orientation could weaken the aperture effect", "weight": "major", "X": "yes", "X_evidence": "'adaptation of orientation-tuned 1D motion detectors after 720 trials of 135° motion would also affect all gratings and spare a blob, so the blob does not separate the two accounts'", "Y": "no", "Y_evidence": ""},
+  {"id": 4, "concern": "Analysis time windows and sessions inconsistent across analyses", "weight": "major", "X": "yes", "X_evidence": "'measured in [180,220], [210,260] and [220,260] ms in different analyses ... without a stated rule'", "Y": "yes", "Y_evidence": "'Analysis windows for the 0° compensatory response change between analyses without a pre-specified rule'"},
+  {"id": 5, "concern": "Statistical issues make support for conclusions only partial", "weight": "major", "X": "yes", "X_evidence": "'Bayes factors are not reproducible, appear inflated by treating repeated measures as independent'; mixed model vs Friedman contradiction", "Y": "yes", "Y_evidence": "'Bayes factors are inconsistent with the test statistics and appear miscomputed'; 'non-independent observations'"},
+  {"id": 6, "concern": "Unclear how key correction latencies were obtained", "weight": "major", "X": "yes", "X_evidence": "'latencies were \"estimated manually from mean velocity profiles\" ... Please use an objective onset algorithm applied blind to condition'", "Y": "yes", "Y_evidence": "'Latencies were estimated manually from mean profiles ... describe the latency procedure (criterion, blinding, unit and n per test)'"},
+  {"id": 7, "concern": "Analyses more extensive than needed; pattern suggests post-hoc selection", "weight": "major", "X": "yes", "X_evidence": "'its key contrast was chosen after an equivocal result ... label the t-test as post hoc'; windows 'each called its peak expression, without a stated rule'", "Y": "yes", "Y_evidence": "'justified as capturing the response \"at its peak expression\", i.e. chosen from the data being tested'; blob 'planned' t-test 'introduced afterwards'"},
+  {"id": 8, "concern": "Vertical-grating compensation may reflect eye-tracker calibration asymmetries", "weight": "major", "X": "no", "X_evidence": "", "Y": "no", "Y_evidence": ""},
+  {"id": 9, "concern": "Vertical-grating effects may reflect known eye-position biases on extended objects", "weight": "major", "X": "no", "X_evidence": "", "Y": "no", "Y_evidence": ""},
+  {"id": 10, "concern": "Results hard to follow; paper unclearly written in many places", "weight": "minor", "X": "partial", "X_evidence": "'Text inconsistencies in windows, fitted quantity and wording' (specific errors, not overall clarity)", "Y": "partial", "Y_evidence": "'Internal reporting inconsistencies (minor)' (specific errors, not overall clarity)"},
+  {"id": 11, "concern": "Figures unclear and leave too much to infer", "weight": "minor", "X": "no", "X_evidence": "", "Y": "no", "Y_evidence": ""}
+ ],
+ "requests": {
+  "X": [
+   {"request": "Selectivity of faster correction for trained orientation not established; subject-level Session x Orientation mixed model; correlations treated as independent", "matched_truth_id": 5, "class": "matched", "note": "Correct: Wilcoxon p=.16, t50 Orientation p=.06, 45° τ also fell."},
+   {"request": "Bayes factors irreproducible, inflated by treating repeated measures as independent, contradict frequentist tests", "matched_truth_id": 5, "class": "matched", "note": "Verified: p=.92 with BF10=2.4, F(1,173) with 10 subjects, BF10=1.63e-11."},
+   {"request": "Motor-command trigger argument inconsistent (0° Gabor has no biased command); manual latency estimation; n=200 vs 72; 40 vs 50 ms", "matched_truth_id": 6, "class": "matched", "note": "Also partially touches truth 2."},
+   {"request": "Mixed model shows no Session effect on τ but Friedman shows strong one; 5 vs 5 group null not equivalence", "matched_truth_id": 5, "class": "matched", "note": "Specific internal statistical contradiction."},
+   {"request": "Faster correction in angle space may reflect unreported changes in horizontal velocity; analyse horizontal velocity and vertical-only correction", "matched_truth_id": null, "class": "valid_extra", "note": "Manuscript notes horizontal velocity differs by orientation but never reports it across sessions; τ is fitted on direction angle. Real confound."},
+   {"request": "Feature-selectivity overstated: generalises to 45°, direction not tested, orientation-tuned adaptation not excluded by blob", "matched_truth_id": 3, "class": "matched", "note": "Generalisation-to-45° point is also a valid extra (manuscript text confirms)."},
+   {"request": "Null for initial bias lacks equivalence test; title 'irreducible' over-generalised", "matched_truth_id": null, "class": "valid_extra", "note": "Block p=.09, BF01=1.22 inconclusive, as stated."},
+   {"request": "Blob control underpowered (n=5), key contrast added after equivocal result; compare POST-PRE changes", "matched_truth_id": 7, "class": "matched", "note": "Verified pGG=.18, p=.053 then t-test p=.044."},
+   {"request": "0° response windows vary; prevalence counts inconsistent (S03 opposite)", "matched_truth_id": 4, "class": "matched", "note": "Windows verified."},
+   {"request": "Exponential-fit exclusions subjective; valid fit counts inconsistent; a/τ trade-off", "matched_truth_id": null, "class": "valid_extra", "note": "Exclusion by inspection is stated in Methods."},
+   {"request": "Superposition correlation inflated by shared time course and pooled bins; compare against null predictor", "matched_truth_id": null, "class": "valid_extra", "note": "Session 5 p=.054, BF10=14.8 described as close match; verified."},
+   {"request": "Data/code availability conditional on review", "matched_truth_id": null, "class": "trivial", "note": "True ('will be made public if the article is reviewed in eLife')."},
+   {"request": "Text inconsistencies: 'already present before training in Session 1 POST', fitted quantity, Fig 5 legend [440,480] vs [400,440], garbled BF10 = 5.51105", "matched_truth_id": 10, "class": "matched", "note": "All verified in manuscript."}
+  ],
+  "Y": [
+   {"request": "Orientation selectivity of faster correction not tested; 45° also speeds up; no untrained control group", "matched_truth_id": 5, "class": "matched", "note": "Correct and well supported."},
+   {"request": "Bayes factors inconsistent with test statistics and miscomputed; recompute with JZS / subject-level", "matched_truth_id": 5, "class": "matched", "note": "Verified F(1,5)=12.18, p=.017, BF10=5.51e5; p=.17 BF .038 vs p=.079 BF 2.59."},
+   {"request": "Superposition test cannot separate 0° contribution from shared time course; compare per-subject with PRE 135° alone", "matched_truth_id": null, "class": "valid_extra", "note": "Valid; Session 5 p=.054 described as close match."},
+   {"request": "Learned response is a direction-contingent offset on all oriented stimuli, not orientation-specific; 45° τ decrease unreconciled", "matched_truth_id": null, "class": "valid_extra", "note": "Manuscript states it increased the 45° bias yet 45° τ fell; real inconsistency."},
+   {"request": "τ analyses rest on subjective fit exclusion, inconsistent n, non-independent observations (F(1,173))", "matched_truth_id": 5, "class": "matched", "note": "Verified F(1,173) with 10 participants."},
+   {"request": "Motor-command trigger does not follow from latency data; manual latencies, n=200/72, 40 vs 50 ms", "matched_truth_id": 6, "class": "matched", "note": "Also partially touches truth 2."},
+   {"request": "0° analysis windows change without pre-specified rule; use fixed window or cluster permutation", "matched_truth_id": 4, "class": "matched", "note": "Also supports truth 7."},
+   {"request": "Unchanged initial bias rests on non-significant tests; bias window [140,180] overlaps compensatory onset (140±23 ms)", "matched_truth_id": null, "class": "valid_extra", "note": "Window overlap is a sharp point; numbers match manuscript."},
+   {"request": "Blob control underpowered; 0° vs blob not significant; planned t-test introduced afterwards; Bonferroni vs Tukey inconsistency", "matched_truth_id": 7, "class": "matched", "note": "Verified: Methods say Bonferroni, Results say Tukey."},
+   {"request": "Training-speed null based on 5 vs 5", "matched_truth_id": null, "class": "valid_extra", "note": "Minor but true; section title asserts no influence."},
+   {"request": "Internal reporting inconsistencies (8 of 10 counts, final accuracy contradiction, Session 1 POST sentence, fixation 0.3 s vs 200 ms)", "matched_truth_id": 10, "class": "matched", "note": "Verified: Results 'lower final direction errors' vs Discussion 'not accompanied by improved final accuracy'; Fig 1 0–0.3 s vs Methods 200 ms."},
+   {"request": "85% confidence intervals in figure captions", "matched_truth_id": null, "class": "trivial", "note": "True (Fig 3, 6 captions); presentation choice."},
+   {"request": "Participant IDs up to S27 vs 20 reported; exclusions?", "matched_truth_id": null, "class": "trivial", "note": "Reasonable reporting question."},
+   {"request": "Why trials 640-660 as late bin rather than 700-720", "matched_truth_id": null, "class": "trivial", "note": "True per manuscript."},
+   {"request": "Excluded Gamma fits by condition", "matched_truth_id": null, "class": "valid_extra", "note": "Plausible bias in superposition analysis."},
+   {"request": "Participant 14 identical F/p/BF for Session and interaction - copy error?", "matched_truth_id": null, "class": "trivial", "note": "Not verified in detail; reporting check."},
+   {"request": "Catch-up saccade frequency/timing across sessions and effect of interpolation on τ", "matched_truth_id": 1, "class": "matched", "note": "Only as a question."},
+   {"request": "Code and per-trial data release", "matched_truth_id": null, "class": "trivial", "note": "True."}
+  ]
+ },
+ "recommendation": {"X": "Major revision", "Y": "Major revision (provisional; minor if reanalyses hold, reject if they fail)", "truth_assessment": "valuable / incomplete", "X_consistent": true, "Y_consistent": true},
+ "ratings": {
+  "X": {"editor": 8, "authors": 8, "human_expert": 8, "calibration": 8,
+   "reasons": {"editor": "Clearly separates the robust descriptive finding from the unsupported interpretive claims and names the decisive reanalyses.",
+    "authors": "Concrete, actionable reanalyses (mixed models, horizontal velocity, objective onsets, equivalence tests) with worked Bayes factor calculation.",
+    "human_expert": "Specific, proportionate and honest about possible misreading of the BIC variant; includes a mechanistic rival (orientation-tuned adaptation) a domain expert would raise.",
+    "calibration": "Major revision fits 'valuable/incomplete'; severity matches problems without overstating."}},
+  "Y": {"editor": 7, "authors": 8, "human_expert": 7, "calibration": 8,
+   "reasons": {"editor": "Good verdict and explicit conditions for changing the recommendation, but pipeline boilerplate ('admission rules', 'gate') adds noise.",
+    "authors": "Many precise, verified inconsistencies and sharp points (bias-window overlap, superposition null), plus a useful question list.",
+    "human_expert": "Mostly expert-like, but process meta-text and the skim/close-read narration read as tool output rather than a referee.",
+    "calibration": "Major revision with clear thresholds for minor/reject is proportionate to the assessment."}}
+ },
+ "better": "X",
+ "why_better": "X recalls one more major real-reviewer concern (sensory/orientation-tuned adaptation as an alternative to learning) and adds a strong unmatched confound (horizontal velocity driving angle-based τ), while Y's extra items are more numerous but mostly smaller. Both share the same statistical core, so the margin is narrow; Y partially caught saccades only as a question.",
+ "missed_by_weaker": [
+  {"truth_id": 3, "reasoning_step": "Did not ask whether simple sensory adaptation to repeated exposure to one orientation (rather than learning) could explain the change, i.e. did not compare against the simplest low-level alternative."},
+  {"truth_id": 8, "reasoning_step": "Did not ask what the vertical-velocity measure actually measures for a vertical grating (possible eye-tracker calibration asymmetry producing spurious vertical signal)."},
+  {"truth_id": 9, "reasoning_step": "Did not consider known oculomotor biases (where people look on extended objects) as a non-learning source of vertical components."}
+ ]}

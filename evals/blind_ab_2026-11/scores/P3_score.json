@@ -1,0 +1,79 @@
+{"paper": "P3",
+ "truth": [
+  {"id": 1, "concern": "Sample overwhelmingly senior faculty; postdocs/PhD students badly underrepresented", "weight": "major", "X": "yes", "X_evidence": "senior-heavy sample ... skews the sample senior (53.3% full and 25.4% associate professors)", "Y": "yes", "Y_evidence": "a senior-skewed sample ... Postdoctoral researchers and PhD students are 2.5% and 1.2% of the sample"},
+  {"id": 2, "concern": "Data and analysis code not shared; analyses not reproducible", "weight": "major", "X": "partial", "X_evidence": "data are available only 'upon reasonable request' ... deposit ... a de-identified data file (notes code is public, which the manuscript confirms)", "Y": "partial", "Y_evidence": "the weighted estimates cannot be reproduced ... deposit de-identified structured data (notes code is public)"},
+  {"id": 3, "concern": "Survey instrument / exact question wording not provided; add appendix", "weight": "major", "X": "yes", "X_evidence": "the questionnaire is not supplied ... Please deposit the full questionnaire", "Y": "yes", "Y_evidence": "Please supply the full questionnaire with skip logic"},
+  {"id": 4, "concern": "Weights use only field and country; add career stage to weighting", "weight": "major", "X": "yes", "X_evidence": "a sensitivity analysis that rakes on a career-stage proxy", "Y": "yes", "Y_evidence": "add rank or career age to the weighting by raking, and report how the headline percentages change"},
+  {"id": 5, "concern": "Headline claims depend on career-stage mix and are likely overstated", "weight": "major", "X": "partial", "X_evidence": "prevalence figures ... describe the responding sample ... bias is of unknown size and direction (does not explicitly tie headline claims to the rank mix)", "Y": "yes", "Y_evidence": "rank strongly predicts reading, citing, credit and concern ... can shift every headline percentage; most plausible rival explanation for several headlines is the sample's rank composition"},
+  {"id": 6, "concern": "Junior vs senior undefined; report stratified results with Ns", "weight": "major", "X": "yes", "X_evidence": "'Junior' and 'senior' are used throughout but never defined ... define the rank groups and give n for each", "Y": "yes", "Y_evidence": "I could not find which ranks form each group ... give n per group, add a sensitivity analysis with ranks entered separately"},
+  {"id": 7, "concern": "Gatekeeper gap may be confounded with seniority; compare within rank", "weight": "major", "X": "yes", "X_evidence": "committee service is strongly confounded with seniority ... ordinal model ... adjusted for rank", "Y": "yes", "Y_evidence": "could therefore be the junior-senior difference under another name ... model that adjusts for rank"},
+  {"id": 8, "concern": "Reputation-reliance disadvantaging early-career researchers is untested; frame as hypothesis", "weight": "major", "X": "yes", "X_evidence": "asserted but never tested ... present ... the junior disadvantage as a hypothesis", "Y": "yes", "Y_evidence": "no item or analysis measures that disadvantage ... reword the disadvantage as a hypothesis"},
+  {"id": 9, "concern": "Over-reliance on odds ratios; add simple percentage/mean comparisons for absolute magnitudes", "weight": "major", "X": "no", "X_evidence": "", "Y": "no", "Y_evidence": ""},
+  {"id": 10, "concern": "Sampling pipeline (13M records to 281k emails) undescribed; report attrition, flow figure", "weight": "major", "X": "no", "X_evidence": "", "Y": "no", "Y_evidence": ""},
+  {"id": 11, "concern": "Weights calibrated to email frame, not biomedical population; assumes respondents represent non-respondents", "weight": "major", "X": "partial", "X_evidence": "weights ... cannot correct selection on the outcome ... describe the responding sample, not 'US and Canadian biomedical scholars' (frame-vs-population distinction not made)", "Y": "partial", "Y_evidence": "weights that ignore rank undermine the prevalence estimates ... restrict the title and abstract wording to the surveyed sample (frame-vs-population distinction not made)"},
+  {"id": 12, "concern": "Regression appendix lacks reference categories and operationalization of threshold j", "weight": "minor", "X": "partial", "X_evidence": "Supplementary Note 2: please state the reference categories for each predictor (j not addressed)", "Y": "partial", "Y_evidence": "'1 < j < n - 1' should probably read 1 <= j <= n - 1 (reference categories not addressed)"},
+  {"id": 13, "concern": "Free-text analysis underspecified: themes, sentiment tool, validation", "weight": "major", "X": "yes", "X_evidence": "do not say who assigned the theme and sentiment labels ... whether an automated or LLM classifier was used, or what the inter-coder agreement was", "Y": "yes", "Y_evidence": "I could not find who coded the comments ... report the number of coders, the codebook and an inter-rater kappa"},
+  {"id": 14, "concern": "Rationale for restricting to authors publishing from 2017 unclear", "weight": "minor", "X": "no", "X_evidence": "", "Y": "no", "Y_evidence": ""},
+  {"id": 15, "concern": "Follow a survey reporting guideline (CROSS, CHERRIES)", "weight": "major", "X": "no", "X_evidence": "", "Y": "yes", "Y_evidence": "no survey-reporting checklist (CHERRIES or AAPOR) ... a completed reporting checklist"},
+  {"id": 16, "concern": "Describe survey development: item count, completion time, piloting, construction", "weight": "major", "X": "no", "X_evidence": "", "Y": "no", "Y_evidence": ""},
+  {"id": 17, "concern": "Survey said to have three parts but appears four; sample description belongs in Results", "weight": "minor", "X": "no", "X_evidence": "", "Y": "no", "Y_evidence": ""},
+  {"id": 18, "concern": "Methods should state CIs computed and their level", "weight": "minor", "X": "no", "X_evidence": "", "Y": "no", "Y_evidence": ""},
+  {"id": 19, "concern": "Peer review 'stamp' statement needs references", "weight": "minor", "X": "no", "X_evidence": "", "Y": "no", "Y_evidence": ""},
+  {"id": 20, "concern": "Claim about data/code unavailability in preprints needs citations", "weight": "minor", "X": "no", "X_evidence": "", "Y": "no", "Y_evidence": ""},
+  {"id": 21, "concern": "Non-engagement results (33% don't read, ~50% don't post, ~74% omit from grants) insufficiently discussed", "weight": "minor", "X": "partial", "X_evidence": "71.2% had not cited a preprint, 49.6% had not submitted one, 33.7% read none, and 74.3% had not included preprints in grant applications (framed as abstract overclaim, not discussion)", "Y": "no", "Y_evidence": ""},
+  {"id": 22, "concern": "Low response rate, self-report and non-response bias need stronger acknowledgement as limitations", "weight": "major", "X": "yes", "X_evidence": "Only 2.7% of delivered invitations led to a started survey ... Scholars with strong views on preprints are more likely to answer", "Y": "yes", "Y_evidence": "Very low response ... This limitation appears only at the end, while the title and abstract generalise"}
+ ],
+ "requests": {
+  "X": [
+   {"request": "Self-selected, senior-skewed sample; frame comparison, early-vs-late responders, rake on career stage, frame percentages as sample estimates", "matched_truth_id": 1, "class": "matched", "note": "Also covers truth 4, 11, 22"},
+   {"request": "Abstract's 'robust engagement' contradicted by majority who never cited/submitted; give actual proportions", "matched_truth_id": 21, "class": "matched", "note": "Partial match; manuscript abstract indeed says 'robust engagement'"},
+   {"request": "'Speed rather than commitment to open science' not measured by motive items; low open-review rating explained by expectations; reproduce item wording", "matched_truth_id": null, "class": "valid_extra", "note": "Correct: no item measures open-science commitment, and authors themselves offer the 'unrealized potential' explanation"},
+   {"request": "Author reputation as 'primary heuristic' overstated; quality->reputation->junior disadvantage chain untested; report full ranking, test association or call it a hypothesis", "matched_truth_id": 8, "class": "matched", "note": "Primary-heuristic overstatement part is a valid extra; verified juniors report fewer quality concerns (OR 0.475)"},
+   {"request": "Gatekeeper gap untested; committee figure missing, confounded with seniority; full distributions and rank-adjusted model", "matched_truth_id": 7, "class": "matched", "note": "Residual 35.8% vs 35.4% arithmetic is a sharp, correct observation"},
+   {"request": "Define junior/senior and give n", "matched_truth_id": 6, "class": "matched", "note": ""},
+   {"request": "Multiplicity control, unreported gender coefficients, proportional-odds check", "matched_truth_id": null, "class": "valid_extra", "note": "Borderline CIs (e.g. 1.003-2.285) and absent gender results are real"},
+   {"request": "Free-text coding procedure, coders, reliability; commenters self-selected and unweighted", "matched_truth_id": 13, "class": "matched", "note": ""},
+   {"request": "Discussion draws causal/policy conclusions not tested ('common cause: quality concerns', 'would disinhibit')", "matched_truth_id": null, "class": "valid_extra", "note": "Quoted text present in Discussion; lack of recognition is the top non-submission reason"},
+   {"request": "Figure 1 caption 'per month over the past two years' vs submission item wording; Fig 2D caption means vs quoted percentage", "matched_truth_id": null, "class": "trivial", "note": "Caption/text alignment"},
+   {"request": "29.7% vs 23.2+6.6=29.8%", "matched_truth_id": null, "class": "trivial", "note": "Rounding"},
+   {"request": "State reference categories for each predictor", "matched_truth_id": 12, "class": "matched", "note": ""},
+   {"request": "Did Figure 3D ask what credit preprints should receive or what was actually assigned; same item for members and non-members?", "matched_truth_id": null, "class": "valid_extra", "note": "Methods say 'credit that preprints should receive', Results say 'assigned less credit' - real inconsistency"},
+   {"request": "Full exclusion criteria, use of partial responses, n per figure panel and model", "matched_truth_id": null, "class": "valid_extra", "note": "Methods give only 'such as those with 95% of the questions left unanswered'"},
+   {"request": "Deposit full questionnaire and de-identified data", "matched_truth_id": 3, "class": "matched", "note": "Also partial match to truth 2"}
+  ],
+  "Y": [
+   {"request": "Low response, senior skew, rank-blind weights; frame comparison, rake on rank/career age, early-vs-late, unweighted n per percentage, restrict title/abstract", "matched_truth_id": 1, "class": "matched", "note": "Also covers truth 4, 5, 11, 22"},
+   {"request": "Speed vs open science: commitment not measured; open-access impact item contradicts; show full ranked motive list and reword", "matched_truth_id": null, "class": "valid_extra", "note": "Correct; manuscript reports strongest agreement with promoting open access"},
+   {"request": "Reputation as 'primary heuristic' overstated; within-respondent association test; Soderberg comparison is between-study, not a trend", "matched_truth_id": null, "class": "valid_extra", "note": "Accurate reading of 43.9%/37.1% and the Discussion's contrast with Soderberg et al."},
+   {"request": "Gatekeeper gap lacks member figures, test and rank adjustment", "matched_truth_id": 7, "class": "matched", "note": "Includes residual arithmetic for hiring and tenure"},
+   {"request": "Causal language (penalties stifle adoption, quality as common cause, remedies, 'critical failure') beyond cross-sectional data", "matched_truth_id": null, "class": "valid_extra", "note": "Also touches self-report limitation (truth 22)"},
+   {"request": "Free-text coding: coders, codebook, kappa; commenters self-selected; label as commenters only", "matched_truth_id": 13, "class": "matched", "note": ""},
+   {"request": "Supply questionnaire, reporting checklist (CHERRIES/AAPOR), and data", "matched_truth_id": 3, "class": "matched", "note": "Also matches truth 15 and partially truth 2"},
+   {"request": "Junior group undefined and small; n per group; ranks entered separately; disadvantage as hypothesis", "matched_truth_id": 6, "class": "matched", "note": "Also matches truth 8 and supports truth 1"},
+   {"request": "Multiplicity control, PO assumption, unreported gender, n per model, missing-data handling, weighted variance estimator", "matched_truth_id": null, "class": "valid_extra", "note": "Real gaps in Supplementary Note 2"},
+   {"request": "Figure 1A caption vs text on submission counting", "matched_truth_id": null, "class": "trivial", "note": ""},
+   {"request": "Academic-rank percentages introduced as breakdown of 76.7% in higher education; state base", "matched_truth_id": null, "class": "trivial", "note": "Real ambiguity in the sample description but minor"},
+   {"request": "29.7% vs 29.8% rounding", "matched_truth_id": null, "class": "trivial", "note": ""},
+   {"request": "Supplementary equations missing; j bound and ext(beta) typo", "matched_truth_id": 12, "class": "matched", "note": "Partial match on j; 'ext' typo is real; missing equations likely a text-extraction artefact rather than an author error"}
+  ]
+ },
+ "recommendation": {"X": "Major revision", "Y": "Major revision", "truth_assessment": "important / incomplete", "X_consistent": true, "Y_consistent": true},
+ "ratings": {
+  "X": {"editor": 8, "authors": 8, "human_expert": 8, "calibration": 8, "reasons": {
+   "editor": "Clearly separates descriptive from interpretive claims and states exactly what would move the recommendation.",
+   "authors": "Concrete, data-feasible requests with verified arithmetic (gatekeeper residual, should-vs-assigned credit question), but misses reporting-standard items like a checklist and survey development.",
+   "human_expert": "Specific, quotes the text, checks numbers, and is honest about first impression, though slightly long and formulaic in places.",
+   "calibration": "Major revision without new data collection fits an important-but-incomplete paper."}},
+  "Y": {"editor": 8, "authors": 8, "human_expert": 7, "calibration": 8, "reasons": {
+   "editor": "Frames the three conditions the claims need and identifies rank composition as the main rival explanation, which matches the real reviewers' core concern.",
+   "authors": "Clear prioritized path with reweighting, rank-adjusted models and a reporting checklist, though it misses the should-vs-assigned credit inconsistency X caught.",
+   "human_expert": "Specific and well-argued, but P0/P1 labels and the remark about a 'gate' and 'major-concern budget' expose a process artefact a human would not write.",
+   "calibration": "Major revision with rewording plus reanalysis is proportionate."}}
+ },
+ "better": "Y",
+ "why_better": "Y matches slightly more real-reviewer concerns (10 yes vs 8), notably tying the headline claims to the rank composition and asking for a survey reporting checklist. X is equally sharp and has a few unique valid catches, so the margin is small.",
+ "missed_by_weaker": [
+  {"truth_id": 15, "reasoning_step": "Did not check the manuscript against a standard survey reporting guideline (CHERRIES/CROSS)."},
+  {"truth_id": 5, "reasoning_step": "Noted the senior skew and rank-predicts-attitudes separately but did not combine them to ask how much each headline percentage would move under a rank-balanced sample."},
+  {"truth_id": 10, "reasoning_step": "Took the reported counts as a complete pipeline description instead of asking how 13M records became 281k emails (deduplication, author selection), which both reviews missed."}
+ ]}
