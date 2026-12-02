@@ -19,6 +19,7 @@ from ..contracts import schemas as S
 from ..contracts import validate_json_contract, normalize_concern, Concern, validate_and_materialize_core_review
 from ..utils.hashing import stable_json_hash
 from ..verification import verify_anchor_integrity, assess_closure_test, CitationVerifier, citation_metrics
+from ..evidence.retrieval import build_index, context_for_concern
 
 
 def _compact_docs(state: ReviewState, max_chars: int = 24000) -> str:
@@ -851,12 +852,26 @@ class ConcernVerificationStage(Stage):
         manuscript_hash = _manuscript_fingerprint(state)
         integrity_report = verify_anchor_integrity(state.evidence_anchors, state.document_map.get("documents", []))
         integrity = {r.get("anchor_id"): r for r in integrity_report.get("anchors", [])}
-        manuscript_for_judge = _compact_docs(state, 30000)
+        # Paper RAG: the verifier gets the opening of the paper (abstract/intro)
+        # plus the passages most relevant to THIS concern, instead of a blind
+        # truncation that could hide the very text the concern is about.
+        manuscript_opening = _compact_docs(state, 6000)
+        passage_index = build_index(state.document_map.get("documents", []))
 
         async def verify(c: dict[str, Any]):
             canonical = Concern.from_dict(c)
             anchors = [anchor_by_id[a] for a in canonical.evidence_anchor_ids]
             claims = [claim_by_id[x] for x in canonical.claim_ids]
+            manuscript_for_judge = (
+                "OPENING OF THE PAPER:\n" + manuscript_opening
+                + "\n\nRETRIEVED PASSAGES MOST RELEVANT TO THIS CONCERN (cite by passage id; "
+                "if the answer is not in these passages say NEEDS_EVIDENCE, do not guess):\n"
+                + context_for_concern(
+                    passage_index,
+                    json.dumps(canonical.scientific_payload(), ensure_ascii=False),
+                    [str(a.get("quote", "")) for a in anchors if isinstance(a, dict)],
+                )
+            )
             frozen_evidence = {
                 "claims": claims,
                 "anchors": anchors,
@@ -1035,7 +1050,10 @@ class ConcernAdmissionStage(Stage):
                     "verification_status", "verifier_run_id", "verifier_agent_id", "verifier_context_id", "verifier_model", "verifier_output_sha256"
                 )}
                 admitted.append(c)
-        state.admitted_concerns = admitted[: ctx.config.max_major_comments]
+        from ..decision import consolidate_and_cap
+        kept, dropped = consolidate_and_cap(state.claims or [], admitted, ctx.config.max_major_comments)
+        state.admitted_concerns = kept
+        rejected.extend(dropped)
         state.rejected_concerns.extend(rejected)
         ctx.checkpoints.write_artifact("concern_admission_log.json", {"admitted": state.admitted_concerns, "rejected": state.rejected_concerns})
 
@@ -1114,6 +1132,16 @@ class GateAndSynthesisStage(Stage):
             + ctx.prompts.skill("32_review_synthesis")
             + "\n"
             + ctx.prompts.skill("42_review_bias_fairness")
+            + "\n"
+            + ctx.prompts.core("HUMAN_REVIEWER_VOICE.md")
+            + "\n"
+            + ctx.prompts.core("REVIEW_STOPPING_RULES.md")
+            + "\n"
+            + ctx.prompts.core("DECISION_CALIBRATION.md")
+            + "\n"
+            + ctx.prompts.core("ELEVATION_PLAN.md")
+            + "\n"
+            + ctx.prompts.core("NATURE_STYLE_REPORT.md")
         )
         out = await _call(
             ctx,
@@ -1148,6 +1176,23 @@ class GateAndSynthesisStage(Stage):
         state.final_review["reproducibility_assessment"] = core.get("reproducibility_assessment", {})
         state.final_review["numerical_consistency"] = core.get("numerical_consistency", {})
         state.final_review["priority_ranking"] = state.priority_ranking
+        # Same decision and offline checks as the core pipeline, so every execution path reports the same way.
+        from ..decision import editorial_recommendation
+        from ..verification.consistency import run_automated_checks
+        text_all = "\n\n".join(str(d.get("text") or "") for d in state.document_map.get("documents", []) if isinstance(d, dict))
+        automated = run_automated_checks(text_all)
+        editorial = editorial_recommendation(state.claims or [], state.admitted_concerns or [], automated["gross_inconsistencies"])
+        state.final_review["editorial_decision"] = editorial
+        state.final_review["automated_checks"] = automated
+        brief = state.final_review.get("decision_brief")
+        if isinstance(brief, dict):
+            brief["editorial_recommendation"] = editorial["recommendation"]
+            brief["recommendation_basis"] = editorial["basis"]
+        # Nothing considered may vanish silently: list every candidate that was not admitted, with its reason.
+        state.final_review["concern_dispositions"] = [
+            {"title": c.get("title"), "status": c.get("status"), "why": c.get("admission_errors")}
+            for c in (state.rejected_concerns or []) if isinstance(c, dict)
+        ]
         state.final_review["literature_search_status"] = state.literature_status
         state.final_review["policy_status"] = state.policy_status
 
