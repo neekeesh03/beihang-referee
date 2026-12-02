@@ -5,8 +5,8 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "beihang-referee"
 version = "0.1.0"
-description = "Beihang Referee: evidence-grounded agentic peer review for scientific manuscripts"
-keywords = ["peer-review", "scientific-review", "research-software", "llm", "agentic-ai", "reproducibility"]
+description = "Beihang Referee: evidence-checked peer review for any AI. Your AI reviews; Referee directs the process and verifies every claim."
+keywords = ["peer-review", "scientific-review", "research-software", "llm", "agentic-ai", "reproducibility", "mcp", "model-context-protocol", "ai-for-science"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Science/Research",
@@ -26,6 +26,7 @@ dependencies = ["httpx>=0.27"]
 [project.optional-dependencies]
 validation = ["jsonschema>=4.20"]
 pdf = ["PyMuPDF>=1.24"]
+figures = ["PyMuPDF>=1.24", "pillow>=10"]
 docx = ["python-docx>=1.1"]
 office = ["python-docx>=1.1", "openpyxl>=3.1"]
 scholarly = ["httpx>=0.27"]
@@ -33,6 +34,11 @@ server = ["fastapi>=0.115", "uvicorn>=0.30"]
 mcp = ["mcp>=1.0"]
 all = ["jsonschema>=4.20", "PyMuPDF>=1.24", "python-docx>=1.1", "openpyxl>=3.1", "httpx>=0.27", "fastapi>=0.115", "uvicorn>=0.30", "mcp>=1.0"]
 dev = ["pytest>=8", "pytest-asyncio>=0.23", "jsonschema>=4.20", "httpx>=0.27", "ruff>=0.6"]
+
+[project.urls]
+Homepage = "https://github.com/neekeesh03/beihang-referee"
+Repository = "https://github.com/neekeesh03/beihang-referee"
+Issues = "https://github.com/neekeesh03/beihang-referee/issues"
 
 [project.scripts]
 referee = "referee.cli:main"

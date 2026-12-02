@@ -1,0 +1,6 @@
+P3 the earlier version recall 52.3 ratings 8 8 8 8 {'matched': 6, 'valid_extra': 4, 'trivial': 3} 
+P3 r2 recall 52.3 ratings 8 9 8 8 {'matched': 10, 'valid_extra': 6, 'trivial': 3} better
+  why: Recall is roughly equal (X has more full matches, including the reporting checklist and junior-group Ns, while Y touches more concerns partially, including sampling flow and frame scope). Y edges ahead on precision, with more verified extra problems, notably the 'should receive' versus 'assigned' credit mismatch, and no wrong claims.
+P4 the earlier version recall 50.0 ratings 8 8 7 8 {'valid_extra': 4, 'matched': 8, 'trivial': 2} better
+P4 r2 recall 50.0 ratings 8 8 7 8 {'valid_extra': 6, 'matched': 9, 'trivial': 4} 
+  why: Y explicitly raises the orientation-tuned sensory adaptation alternative (truth 3) that X touches only generically, giving it one more full recall hit, and adds sharp verified checks (BF reproduction, mixed-model vs Friedman contradiction). X is close and uniquely asks about saccades, so the margin is small.

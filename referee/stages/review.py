@@ -692,7 +692,11 @@ class CoreReviewStage(Stage):
     stage_id = "C02_core_review"
 
     async def run(self, ctx, state):
-        system = ctx.prompts.core("CORE_REVIEWER_PROMPT.md")
+        # DISCOVER phase only: defect hunting and coverage. Voice, stopping and decision rules belong to later phases
+        # and must not compete with scientific discovery (see core/PHASES.md).
+        system = (ctx.prompts.core("CORE_REVIEWER_PROMPT.md") + "\n" + ctx.prompts.core("PHASES.md") + "\n"
+                  + ctx.prompts.core("HUMAN_REASONING.md") + "\n"
+                  + ctx.prompts.core("DEFECT_HUNT.md") + "\n" + ctx.prompts.core("COVERAGE_CHECKLIST.md"))
         specialist_names = ", ".join(sorted(CORE_SKILL_FAMILIES))
         user = (
             _core_review_user_payload(state)
@@ -1280,7 +1284,10 @@ class CoreIndependentVerifierStage(Stage):
             "consequence_weight": _scientific_consequence_weight(c),
             "method": "deterministic-centrality-x-consequence-x-confidence",
         } for c in admitted]
-        state.admitted_concerns = admitted[:max_major]
+        from ..decision import consolidate_and_cap
+        kept, dropped = consolidate_and_cap(state.claims or [], admitted, max_major)
+        state.admitted_concerns = kept
+        state.rejected_concerns.extend(dropped)  # nothing disappears silently: dispositions are reported
         state.verification_candidates = list(state.admitted_concerns)
         ctx.checkpoints.write_artifact("core_independent_verification.json", state.verification_records)
 
@@ -1306,6 +1313,12 @@ class CoreFinalizeStage(Stage):
         summary = core.get("manuscript_summary") or {}
         confidence = core.get("overall_scientific_confidence")
         has_major = bool(state.admitted_concerns)
+        # Offline, deterministic recomputation of reported statistics and references (no model).
+        from ..verification.consistency import run_automated_checks
+        from ..decision import editorial_recommendation
+        manuscript_text = "\n\n".join(str(d.get("text") or "") for d in state.document_map.get("documents", []) if isinstance(d, dict))
+        automated = run_automated_checks(manuscript_text)
+        editorial = editorial_recommendation(state.claims or [], state.admitted_concerns or [], automated["gross_inconsistencies"])
         verifier_independence = _verifier_independence(ctx)
         process_gates = {
             "evidence_lock": {"status": "pass", "admitted_major_concerns": len(state.admitted_concerns)},
@@ -1332,11 +1345,8 @@ class CoreFinalizeStage(Stage):
                 "overall_scientific_confidence": confidence,
                 "verifier_independence": verifier_independence,
                 "scientific_state": _submission_state(state),
-                "recommendation_basis": (
-                    "Major scientific issues remain and require closure before the central conclusions should be treated as secure."
-                    if has_major else
-                    "No major concern passed the evidence-locked independent-verification gate; remaining comments are minor, uncertain, or out of scope."
-                ),
+                "editorial_recommendation": editorial["recommendation"],
+                "recommendation_basis": editorial["basis"],
             },
             "minor_comments": minor,
             "strengths": strengths,
@@ -1351,6 +1361,10 @@ class CoreFinalizeStage(Stage):
                 "specialist_result": next(((v or {}).get("result") for v in state.specialist_results.values() if isinstance(v, dict) and (v or {}).get("specialist") == "numerical"), None),
             },
             "policy_status": dict(state.policy_status or {}),
+            "editorial_decision": editorial,
+            "automated_checks": automated,
+            "concern_dispositions": [{"title": c.get("title"), "status": c.get("status"), "why": c.get("admission_errors")}
+                                     for c in (state.rejected_concerns or []) if isinstance(c, dict)],
         }
 
         # Exhaustive Core gets one fresh reassessment of the top verified issues,

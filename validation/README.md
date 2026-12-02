@@ -21,3 +21,7 @@ The default core review pipeline is covered by source tests, deterministic integ
 The model-backed architecture-ablation campaign exercises the broader full-audit pipeline because those ablations target stages such as red-team/steelman review, independent trajectories, and pairwise prioritization. Results from that campaign must not be silently attributed to the core pipeline. A formal model-backed or human-expert benchmark of the core pipeline remains a separate empirical exercise.
 
 Regenerating the frozen validation manifest verifies software/protocol identity only; it does not manufacture real-paper or human-review validity.
+
+## Manifest history
+
+`VALIDATION_RELEASE.json` was regenerated on 2026-12-02 after the code and prompts changed (documented procedure above). It freezes the identity of the current software and protocol only. The original manifest from 2026-10-07 is kept as `VALIDATION_RELEASE_original.json`. Real-paper evidence is reported separately in `docs/evaluation/` and is small and unvalidated by human referees.

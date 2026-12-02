@@ -41,3 +41,12 @@ Use this page as the documentation map.
 - [`../SUPPORT.md`](../SUPPORT.md) — issue/support routing.
 - [`../SECURITY.md`](../SECURITY.md) — vulnerability and confidentiality guidance.
 - [`../CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md) — community expectations.
+
+## Evaluation and honesty
+
+- [`LIMITS_AND_NEXT.md`](LIMITS_AND_NEXT.md) — what Referee still lacks, ranked.
+- [`POSITIONING.md`](POSITIONING.md) — where it fits among recent surveys of scientific agents.
+- [`evaluation/BLIND_TEST_PAPER2AGENT.md`](evaluation/BLIND_TEST_PAPER2AGENT.md), [`evaluation/BLIND_TEST_2_ELIFE.md`](evaluation/BLIND_TEST_2_ELIFE.md), [`evaluation/PROMPT_AB_TEST.md`](evaluation/PROMPT_AB_TEST.md) — blind tests and their limits.
+- [`evaluation/VALIDATION_RESPONSE.md`](evaluation/VALIDATION_RESPONSE.md) — point-by-point response to an independent validation.
+- [`evaluation/EXEMPLAR_WRITING_PROFILE.md`](evaluation/EXEMPLAR_WRITING_PROFILE.md) — how much strong scientific writing varies.
+- [`CHANGELOG.md`](CHANGELOG.md), [`archive/EARLIER_README.md`](archive/EARLIER_README.md) — history.

@@ -1,0 +1,11 @@
+# Review Phases: Keep Discovery Separate From Writing and Editing
+
+A review has four jobs that compete if done at once. Do them in order and apply only the rules that belong to the current phase.
+
+1. **DISCOVER (find what is actually wrong).** Work as a human referee works, in three passes: a **first read** (abstract, figures, conclusion) that records what the paper claims, what you expect and a first impression held as a hypothesis; a **close read** that leaves margin notes on exact text (doubts, questions, numbers to check, places you got lost, strengths); and a **second read** that goes back over every note and settles it as your misreading, not material, a question for the authors, or confirmed. Concerns come from confirmed notes plus a deliberate hunt for what the notes missed (rules: reasoning).
+    Goal: the largest set of genuine, evidence-anchored scientific defects, with a concrete failure mechanism for each. In this phase do NOT think about tone, length, report structure, how many concerns are "allowed", or the final recommendation. Investigate: follow each central claim to the analysis and, if supplied, the code and data that produce it. Rules for this phase: evidence discipline, defect hunt, coverage checklist.
+2. **ADJUDICATE (decide what survives).** Steelman each concern, drop the ones that fail, have an independent context verify the rest. Then step back from the list and weigh the whole paper (is the main result believable, how much does it matter, can it be fixed in one round). The rules compute what the verified concerns require; your overall judgment may move that by one level through stated moves. Budgets and stopping rules apply HERE, to the verified set, never to what you look for.
+3. **WRITE (communicate).** Only now apply voice, structure and length. Every admitted concern must appear, decisive ones first, related ones consolidated, nothing repeated, nothing new added.
+4. **REVISE (later rounds).** Judge only the frozen ledger. Closing needs changed text that addresses the closure criterion.
+
+Why this matters: instructions about style, brevity and decision rules, if mixed into discovery, make a reviewer hunt less hard and describe more. Quality of defect discovery is the first priority; the other phases must not reduce it.

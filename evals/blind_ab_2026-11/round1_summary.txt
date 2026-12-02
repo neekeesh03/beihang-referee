@@ -1,0 +1,11 @@
+paper ver yes partial n recall% editor authors human calib valid_extra wrong judged_better
+P1 the earlier version 11 6 28 50.0 8 9 7 7 5 0 True
+P1 new 9 8 28 46.4 8 7 8 8 2 0 False
+P2 the earlier version 4 4 12 50.0 8 8 7 8 2 0 False
+P2 new 4 7 12 62.5 8 8 8 8 5 0 True
+P3 the earlier version 10 3 22 52.3 8 8 7 8 4 0 True
+P3 new 8 5 22 47.7 8 8 8 8 5 0 False
+P4 the earlier version 5 2 11 54.5 8 8 8 8 4 0 True
+P4 new 4 3 11 50.0 7 8 7 8 5 0 False
+the earlier version overall recall 51.4 %  ( 37.5 / 73 )
+new overall recall 50.0 %  ( 36.5 / 73 )
