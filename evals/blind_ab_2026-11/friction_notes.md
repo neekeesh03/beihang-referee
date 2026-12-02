@@ -1,0 +1,20 @@
+# Tool friction reported by blind reviewers (for refinement)
+- P2/Y: anchor-relevance check rejected on-point anchors (word-stem overlap too literal).
+- P2/Y: lint_review "fragmentation" false positive when a concern title uses the paper's core words.
+- P2/Y, P4/Y: helper scripts need PYTHONPATH (scripts run from another dir).
+- P2/Y: check_references needs web; unusable in offline/blind runs.
+- P3/X: no public dry-run of the gate before the write-once submit_concerns (agent called private _gate_one).
+- P3/X: relevance check also counts words from the anchor's "shows" text (weakens it).
+- P3/X: figures/tables missing from extracted eLife text (test-harness limit, both versions equal).
+- P2/X: provenance log omits verify_quote, find_passages, lint_review calls.
+- P3/Y: Windows console needs PYTHONIOENCODING=utf-8 (gbk UnicodeEncodeError); PYTHONPATH again.
+- P1/Y: CONTAMINATION: core/NATURE_STYLE_REPORT.md (report_style) example text quotes Paper2Agent numbers; COVERAGE_CHECKLIST built from its Nature review. Affects both versions; P1 is not blind.
+- P1/Y: verify_quote fails on quotes spanning a page break (PDF text).
+- P1/Y: reading.record_first_read arg order (surprise, first_impression) differs from MCP signature.
+- P1/Y: GBK UnicodeEncodeError printing trace_claim output.
+- P4/Y: check_numbers misses Bayes factors inconsistent with p-values (coverage gap).
+- P4/Y: anchor made mostly of numbers rejected by relevance check.
+- P4/Y: record_first_read silently overwrites an earlier first read on the same manuscript.
+- r2 P3/Z: check_concerns shows minor items as passes:false (confusing); PYTHONPATH/encoding still hit when not using the CLI.
+- r2 P4/Z: check_references made a web call (Europe PMC) without warning; found nothing, unused. Must warn / need explicit opt-in.
+- r2 P4/Z: check_numbers found 0 despite internal inconsistencies; trace_claim retrieval imprecise.
